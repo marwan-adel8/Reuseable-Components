@@ -1,14 +1,6 @@
 import React, { useState, useCallback, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-// تم إزالة جميع عبارات الاستيراد الخارجية لحل مشاكل المسارات
 
-// ==================================================================
-// 📂 UTILITY COMPONENTS (المكونات المساعدة)
-// ==================================================================
-
-/**
- * CodeBlock - عارض الكود مع زر النسخ
- */
 const CodeBlock = ({ code }) => {
   const [copied, setCopied] = useState(false);
 
@@ -51,7 +43,7 @@ const CodeBlock = ({ code }) => {
 };
 
 /**
- * ModalComponent - النافذة المنبثقة
+ * ModalComponent 
  */
 const ModalComponent = ({ isOpen, onClose, children, title = 'Component Preview' }) => {
   const stopPropagation = (e) => e.stopPropagation();
@@ -94,7 +86,7 @@ const ModalComponent = ({ isOpen, onClose, children, title = 'Component Preview'
 };
 
 /**
- * Navbar - الشريط العلوي
+ * Navbar 
  */
 const Navbar = ({ theme, toggleTheme }) => {
   const isDark = theme === 'dark';
@@ -134,13 +126,9 @@ const Navbar = ({ theme, toggleTheme }) => {
   );
 };
 
-// ==================================================================
-// 🧩 REUSABLE COMPONENTS (المكونات القابلة لإعادة الاستخدام)
-// تم تحديث الألوان لدعم Dark Mode
-// ==================================================================
 
 /**
- * ButtonComponent (الزر)
+ * ButtonComponent 
  */
 const ButtonComponent = ({ children, onClick, variant = 'primary', size = 'md', disabled = false, icon, className = '', ...props }) => {
   const baseClasses = "flex items-center justify-center font-semibold rounded-lg transition duration-200 focus:outline-none focus:ring-4 focus:ring-opacity-50 shadow-sm";
@@ -180,7 +168,7 @@ const ButtonComponent = ({ children, onClick, variant = 'primary', size = 'md', 
 };
 
 /**
- * InputFieldComponent (حقل الإدخال)
+ * InputFieldComponent
  */
 const InputFieldComponent = ({ label, type = 'text', value, onChange, placeholder, required = false, disabled = false, error, success, className = '', ...props }) => {
   let stateClasses = "border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:focus:ring-indigo-400 dark:focus:border-indigo-400";
@@ -215,7 +203,7 @@ const InputFieldComponent = ({ label, type = 'text', value, onChange, placeholde
 };
 
 /**
- * CardComponent (البطاقة)
+ * CardComponent
  */
 const CardComponent = ({ children, title, image, price, className = '', ...props }) => {
   return (
@@ -241,7 +229,7 @@ const CardComponent = ({ children, title, image, price, className = '', ...props
 };
 
 /**
- * AlertComponent (التنبيه / الإشعار)
+ * AlertComponent 
  */
 const AlertComponent = ({ message, type = 'info', className = '', ...props }) => {
   let classes = "";
@@ -277,9 +265,6 @@ const AlertComponent = ({ message, type = 'info', className = '', ...props }) =>
   );
 };
 
-// ==================================================================
-// 📊 SHOWCASE DATA & INTERFACE
-// ==================================================================
 
 const componentData = [
   {
@@ -376,7 +361,7 @@ const [isOpen, setIsOpen] = useState(false);
 ];
 
 /**
- * ComponentShowcaseCard - البطاقة التفاعلية في الشبكة
+ * ComponentShowcaseCard 
  */
 const ComponentShowcaseCard = ({ component, onClick }) => {
   return (
@@ -409,9 +394,6 @@ const ComponentShowcaseCard = ({ component, onClick }) => {
 };
 
 
-// ==================================================================
-// 🚀 MAIN APPLICATION ENTRY POINT (App Component)
-// ==================================================================
 
 const App = () => {
   // 1. Theme State Initialization
@@ -455,7 +437,6 @@ const App = () => {
   const demoTitle = selectedComponent ? selectedComponent.title : 'Component Preview';
 
   return (
-    // العنصر الجذر الآن يستخدم فئة 'dark' لتفعيل وضع الليل في Tailwind
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 font-sans transition-colors duration-300">
       <Navbar theme={theme} toggleTheme={toggleTheme} />
 
